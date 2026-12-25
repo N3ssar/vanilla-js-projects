@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Manager</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <span class="popup"></span>
+    <h1>Event Manager Application</h1>
+    <main class="container">
+      <div class="add-box">
+        <h2>Add New Event</h2>
+        <form class="event-form">
+          <label for="event-name">Event Name</label>
+          <input
+            type="text"
+            id="event-name"
+            class="event-name"
+            placeholder="Event Name"
+          />
+
+          <label for="event-organizer">Event Organizer</label>
+          <input
+            type="text"
+            id="event-organizer"
+            class="event-organizer"
+            placeholder="Event Organizer"
+          />
+
+          <label for="event-date">Event Date</label>
+          <input type="date" id="event-date" class="event-date" />
+
+          <p class="alert"></p>
+          <button class="add-button">Add Event</button>
+        </form>
+      </div>
+      <div class="all-events">
+        <h2>All Events</h2>
+        <div class="events-container"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

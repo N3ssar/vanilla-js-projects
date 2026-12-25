@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap");
+
+:root {
+  --paper: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --navy: #1f3a5f;
+  --navy-dark: #142841;
+  --line: #d5d8d3;
+  --danger: #8b2e2e;
+  --serif: "Libre Baskerville", Georgia, serif;
+  --sans: "Source Sans 3", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--navy);
+}
+
+h1 {
+  margin: 0;
+  padding: 32px 20px;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  text-align: center;
+  background: var(--surface);
+  border-bottom: 4px double var(--navy);
+}
+
+h2 {
+  margin: 0 0 24px;
+  padding-bottom: 10px;
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.container {
+  max-width: 920px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.add-box,
+.all-events {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.all-events {
+  margin-top: 32px;
+}
+
+/* Form */
+.event-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-box label {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.add-box input {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.add-box input:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
+.alert {
+  display: none;
+  text-align: center;
+  color: var(--danger);
+}
+
+.add-button {
+  width: 100%;
+  padding: 14px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: #fff;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-button:hover {
+  background: var(--navy-dark);
+}
+
+/* Events */
+.events-container {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.events-container:empty::before {
+  content: "No events yet. Add your first one above.";
+  color: var(--muted);
+  font-style: italic;
+}
+
+.event-item {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+}
+
+.event-item h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.event-item p {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.event-item span {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.delete-btn {
+  margin-top: auto;
+  padding: 9px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--danger);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #fff;
+  background: var(--danger);
+}
+
+.add-button:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  right: -100%;
+  bottom: 32px;
+  width: min(320px, 100%);
+  padding: 16px 20px;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid currentColor;
+  box-shadow: 0 6px 20px rgba(31, 41, 51, 0.12);
+  transition: right 0.5s ease;
+}
